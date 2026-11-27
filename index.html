@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kandi Anvitha — AI Engineer</title>
+    <meta name="description"
+        content="AI Engineer building GenAI, agentic AI, signature verification, and eKYC solutions. Based in Hyderabad, India.">
+    <meta name="theme-color" content="#05060F">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --black: #05060F;
+            --navy: #0A1128;
+            --navy-2: #111B3D;
+            --line: #1E2A55;
+            --text: #E9ECF8;
+            --muted: #9AA5C8;
+            --purple: #8B5CF6;
+            --lav: #C4B5FD;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px
+        }
+
+        body {
+            background: var(--black);
+            color: var(--text);
+            font: 400 17px/1.65 "IBM Plex Sans", system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden
+        }
+
+        a {
+            color: inherit
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--lav);
+            outline-offset: 3px;
+            border-radius: 6px
+        }
+
+        .wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Bricolage Grotesque", system-ui, sans-serif;
+            line-height: 1.1;
+            letter-spacing: -.02em
+        }
+
+        /* ambient background: navy depth with a faint purple bloom */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(700px 420px at 85% -5%, rgba(139, 92, 246, .20), transparent 70%),
+                radial-gradient(900px 600px at 0% 25%, rgba(17, 27, 61, .9), transparent 70%),
+                var(--black)
+        }
+
+        /* sticky nav — stays on screen while scrolling */
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(5, 6, 15, .72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .bar .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            height: 64px
+        }
+
+        .brand {
+            font-family: "Bricolage Grotesque", sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            text-decoration: none;
+            white-space: nowrap
+        }
+
+        nav {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none
+        }
+
+        nav::-webkit-scrollbar {
+            display: none
+        }
+
+        nav a {
+            position: relative;
+            padding: 8px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 15px;
+            white-space: nowrap;
+            transition: color .2s, background .2s
+        }
+
+        nav a:hover {
+            color: var(--text)
+        }
+
+        nav a.on {
+            color: var(--text);
+            background: var(--navy-2);
+            box-shadow: 0 0 22px rgba(139, 92, 246, .35), inset 0 0 0 1px var(--line)
+        }
+
+        /* buttons with purple glow behind */
+        .btn {
+            position: relative;
+            isolation: isolate;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 500;
+            border: 1px solid var(--line);
+            background: var(--navy);
+            color: var(--text);
+            transition: transform .2s, border-color .2s
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            z-index: -1;
+            border-radius: inherit;
+            background: var(--purple);
+            filter: blur(18px);
+            opacity: .28;
+            transition: opacity .25s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--purple)
+        }
+
+        .btn:hover::before {
+            opacity: .6
+        }
+
+        .btn.primary {
+            background: linear-gradient(135deg, #5B3FD1, #8B5CF6);
+            border-color: transparent
+        }
+
+        .btn.primary::before {
+            opacity: .45
+        }
+
+        /* hero */
+        .hero {
+            padding: 96px 0 88px
+        }
+
+        .hero small {
+            display: inline-block;
+            color: var(--lav);
+            font-size: 15px;
+            padding: 6px 14px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: rgba(17, 27, 61, .6);
+            margin-bottom: 28px
+        }
+
+        .hero h1 {
+            font-size: clamp(3.2rem, 11vw, 7.4rem);
+            font-weight: 700;
+            background: linear-gradient(180deg, #fff 30%, #B9B2F5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .sig {
+            display: block;
+            width: min(580px, 92%);
+            height: auto;
+            margin: 6px 0 30px;
+            color: var(--purple);
+            filter: drop-shadow(0 0 10px rgba(139, 92, 246, .6))
+        }
+
+        .sig path {
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 1;
+            stroke-dashoffset: 1;
+            animation: draw 2.4s .3s cubic-bezier(.5, 0, .2, 1) forwards
+        }
+
+        @keyframes draw {
+            to {
+                stroke-dashoffset: 0
+            }
+        }
+
+        .lede {
+            font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+            max-width: 30ch;
+            line-height: 1.35;
+            color: var(--text)
+        }
+
+        .sub {
+            color: var(--muted);
+            margin-top: 16px;
+            max-width: 56ch
+        }
+
+        .cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 36px
+        }
+
+        /* impact strip */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden;
+            margin-top: 72px
+        }
+
+        .stats div {
+            background: var(--navy);
+            padding: 24px 22px
+        }
+
+        .stats b {
+            display: block;
+            font: 700 2rem/1.1 "Bricolage Grotesque", sans-serif;
+            color: var(--lav)
+        }
+
+        .stats span {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        /* sections */
+        section {
+            padding: 88px 0 8px
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4.5vw, 3rem);
+            margin-bottom: 12px
+        }
+
+        .intro {
+            color: var(--muted);
+            max-width: 56ch;
+            margin-bottom: 40px
+        }
+
+        /* project cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px
+        }
+
+        .card {
+            position: relative;
+            padding: 28px;
+            border-radius: 20px;
+            background: linear-gradient(160deg, var(--navy-2), var(--navy));
+            border: 1px solid var(--line);
+            transition: transform .25s, border-color .25s, box-shadow .25s
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(139, 92, 246, .7);
+            box-shadow: 0 18px 50px -18px rgba(139, 92, 246, .45)
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 6px
+        }
+
+        .card .proof {
+            color: var(--lav);
+            font-weight: 500;
+            font-size: 15px;
+            margin-bottom: 14px
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 16px
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+            list-style: none;
+            padding: 0
+        }
+
+        .tags li {
+            font-size: 13px;
+            color: var(--text);
+            background: rgba(139, 92, 246, .12);
+            border: 1px solid rgba(139, 92, 246, .28);
+            padding: 3px 11px;
+            border-radius: 999px
+        }
+
+        /* experience */
+        .job {
+            padding: 32px;
+            border-radius: 20px;
+            border: 1px solid var(--line);
+            background: var(--navy);
+            border-left: 3px solid var(--purple)
+        }
+
+        .job h3 {
+            font-size: 1.4rem
+        }
+
+        .job .meta {
+            color: var(--lav);
+            margin: 4px 0 12px
+        }
+
+        .job p:last-child {
+            color: var(--muted);
+            max-width: 64ch
+        }
+
+        /* stack */
+        .stack {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px
+        }
+
+        .stack div {
+            padding: 24px 26px;
+            border-radius: 18px;
+            border: 1px solid var(--line);
+            background: var(--navy)
+        }
+
+        .stack h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px
+        }
+
+        .stack .tags {
+            margin-top: 0
+        }
+
+        /* wins */
+        .wins {
+            display: grid;
+            gap: 16px;
+            list-style: none;
+            padding: 0
+        }
+
+        .wins li {
+            padding: 24px 28px;
+            border-radius: 18px;
+            border: 1px solid var(--line);
+            background: var(--navy)
+        }
+
+        .wins strong {
+            font: 500 1.2rem "Bricolage Grotesque", sans-serif;
+            display: block;
+            margin-bottom: 4px
+        }
+
+        .wins span {
+            color: var(--muted);
+            display: block;
+            max-width: 68ch
+        }
+
+        /* education */
+        .edu {
+            display: grid;
+            gap: 0;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden
+        }
+
+        .edu div {
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 18px 26px;
+            background: var(--navy)
+        }
+
+        .edu div+div {
+            border-top: 1px solid var(--line)
+        }
+
+        .edu span:last-child {
+            color: var(--muted);
+            white-space: nowrap
+        }
+
+        /* contact */
+        .contact-box {
+            margin-top: 8px;
+            padding: 56px 40px;
+            border-radius: 28px;
+            border: 1px solid var(--line);
+            text-align: center;
+            background: radial-gradient(600px 260px at 50% 0%, rgba(139, 92, 246, .25), transparent 70%), var(--navy)
+        }
+
+        .contact-box h2 {
+            margin-bottom: 12px
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            max-width: 44ch;
+            margin: 0 auto 32px
+        }
+
+        .contact-box .cta {
+            justify-content: center;
+            margin-top: 0
+        }
+
+        footer {
+            padding: 48px 0 56px;
+            color: var(--muted);
+            font-size: 14px;
+            text-align: center
+        }
+
+        @media (max-width:860px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .stack {
+                grid-template-columns: 1fr
+            }
+
+            .brand {
+                display: none
+            }
+
+            .bar .wrap {
+                padding: 0 12px
+            }
+
+            .edu div {
+                flex-direction: column;
+                gap: 2px
+            }
+
+            .contact-box {
+                padding: 40px 22px
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .sig path {
+                animation: none;
+                stroke-dashoffset: 0
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+
+            .btn,
+            .card {
+                transition: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="bar">
+        <div class="wrap">
+            <a class="brand" href="#top">Anvitha Kandi</a>
+            <nav aria-label="Primary">
+                <a href="#top" class="on">Home</a>
+                <a href="#work">Work</a>
+                <a href="#experience">Experience</a>
+                <a href="#stack">Stack</a>
+                <a href="#wins">Wins</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="wrap">
+            <div class="hero" id="top">
+                <small>AI Engineer · GenAI · Computer Vision · Agentic Systems · Hyderabad, India</small>
+                <h1>Anvitha Kandi</h1>
+                <svg class="sig" viewBox="0 0 560 70" role="img" aria-label="Hand-drawn signature underline">
+                    <path pathLength="1"
+                        d="M6 48 C40 8, 70 8, 64 40 C60 62, 92 14, 120 30 C140 42, 150 52, 176 30 C200 10, 214 40, 240 36 C280 30, 300 56, 340 34 C390 8, 430 58, 470 30 C500 12, 530 40, 554 22" />
+                </svg>
+                <p class="lede">I build end-to-end AI solutions, intelligent vision systems, and agentic applications.</p>
+                <p class="sub">2.6 years of experience developing and deploying AI/ML solutions involving LLMs, VLMs, multi-agent systems,
+                    computer vision, and backend applications.</p>
+                <div class="cta">
+                    <a class="btn primary" href="#contact">Get in touch</a>
+                    <a class="btn" href="https://www.linkedin.com/in/anvitha-reddy-kandi/" target="_blank"
+                        rel="noopener">LinkedIn</a>
+                    <a class="btn" href="#work">See my work</a>
+                </div>
+                <div class="stats">
+                    <div><b>&lt; 1s</b><span>signature verification latency</span></div>
+                    <div><b>&gt; 0.90</b><span>liveness score in eKYC</span></div>
+                    <div><b>98.7%</b><span>face match accuracy on LFW</span></div>
+                    <div><b>1st place</b><span>Posi Chat, company competition</span></div>
+                </div>
+            </div>
+
+            <section id="work">
+                <h2>Selected work</h2>
+                <p class="intro">AI and agentic systems developed at Posidex, spanning computer vision, identity verification, and intelligent automation.</p>
+                <div class="grid">
+                    <article class="card">
+                        <h3>Signature matching</h3>
+                        <p class="proof">Under 1 second per check</p>
+                        <p>An end-to-end signature verification system combining computer vision, deep learning, denoising autoencoders, and vision-language models. Its multi-stage pipeline handles image noise, compression artifacts, and stroke variations, with deployment on client servers.</p>
+                        <ul class="tags">
+                            <li>OpenCV</li>
+                            <li>VGG16/19</li>
+                            <li>CLIP</li>
+                            <li>SigLIP</li>
+                            <li>MiniCPM-V-2.6</li>
+                            <li>Autoencoders</li>
+                            <li>FastAPI</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>Modular AI agents</h3>
+                        <p class="proof">Banking and data workflows</p>
+                        <p>A modular agent ecosystem for web scraping, semantic query synthesis, and banking customer interactions, alongside data mapping, PII identification and processing, and rule recommendations. It uses MCP-connected tools, Ollama-powered Llama 3, SQL-backed retrieval, and Pydantic AI for structured output validation.</p>
+                        <ul class="tags">
+                            <li>LangChain</li>
+                            <li>LangGraph</li>
+                            <li>Pydantic AI</li>
+                            <li>Agno</li>
+                            <li>MCP</li>
+                            <li>Llama 3</li>
+                            <li>SQL</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>eKYC verification</h3>
+                        <p class="proof">Real-time identity verification</p>
+                        <p>An end-to-end eKYC application integrating real-time webcam face validation, ID card processing, face matching, anti-spoofing, liveness detection, multilingual OCR, and LLM-based structured JSON generation.</p>
+                        <ul class="tags">
+                            <li>MTCNN</li>
+                            <li>FasNet</li>
+                            <li>YOLO</li>
+                            <li>PaddleOCR</li>
+                            <li>VGG16</li>
+                            <li>LLM-based structuring</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section id="experience">
+                <h2>Experience</h2>
+                <div class="job">
+                    <h3>AI Engineer, Posidex Technologies</h3>
+                    <p class="meta">June 2024 – Present · 2.6 years</p>
+                    <p>Built and deployed end-to-end AI solutions on client servers across computer vision, deep learning, VLMs, LLMs, agentic automation, and data workflows.</p>
+                </div>
+            </section>
+
+            <section id="stack">
+                <h2>Stack</h2>
+                <div class="stack">
+                    <div>
+                        <h3>Languages</h3>
+                        <ul class="tags">
+                            <li>Python</li>
+                            <li>SQL</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Frameworks</h3>
+                        <ul class="tags">
+                            <li>FastAPI</li>
+                            <li>Streamlit</li>
+                            <li>Pandas</li>
+                            <li>NumPy</li>
+                            <li>PyTorch</li>
+                            <li>TensorFlow</li>
+                            <li>Keras</li>
+                            <li>OpenCV</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>AI and ML</h3>
+                        <ul class="tags">
+                            <li>LLMs</li>
+                            <li>Fine-tuning</li>
+                            <li>RAG</li>
+                            <li>AI agents</li>
+                            <li>VLMs</li>
+                            <li>NLP</li>
+                            <li>Computer vision</li>
+                            <li>Prompt engineering</li>
+                            <li>Transformers</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Data, cloud, ops</h3>
+                        <ul class="tags">
+                            <li>AWS</li>
+                            <li>Docker</li>
+                            <li>Git</li>
+                            <li>SQL</li>
+                            <li>Shell</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="wins">
+                <h2>Wins and research</h2>
+                <ul class="wins">
+                    <li><strong>First place, Posi Chat</strong><span>Led a team of three to build a WhatsApp and
+                            Telegram bot that adds and queries product data by chat, using RAG, FAISS, and Llama.</span>
+                    </li>
+                    <li><strong>Winner, Face Matching Challenge</strong><span>Co-built FaceVerify AI from
+                            InsightFace, FaceNet-512, and a custom ResNet50: 98.7% accuracy and 100% precision on
+                            LFW.</span></li>
+                    <li><strong>Published paper: underwater image enhancement</strong><span>Led a team of four on a
+                            B.Tech project using a Double Deep Q-Network to adapt contrast, brightness, and
+                            color.</span></li>
+                </ul>
+            </section>
+
+            <section id="education">
+                <h2>Education</h2>
+                <div class="edu">
+                    <div><span>B.Tech, Computer Science and Engineering, Kakatiya Institute of Technology and
+                            Science</span><span>2020–2024 · 87%</span></div>
+                    <div><span>Intermediate, Dhruva Girls Junior College</span><span>2018–2020 · 98%</span></div>
+                    <div><span>SSC, Standard High School</span><span>2017–2018 · 97%</span></div>
+                    <div><span>Data Science and Cloud Solutions, 3Cortex</span><span>Certification</span></div>
+                </div>
+            </section>
+
+            <section id="contact">
+                <div class="contact-box">
+                    <h2>Let's talk</h2>
+                    <p>Open to AI Engineer, GenAI, and Machine Learning opportunities.</p>
+                    <div class="cta">
+                        <a class="btn primary" href="mailto:kandianvitha369@gmail.com">kandianvitha369@gmail.com</a>
+                        <a class="btn" href="tel:+919110314872">+91 91103 14872</a>
+                        <a class="btn" href="https://www.linkedin.com/in/anvitha-reddy-kandi/" target="_blank"
+                            rel="noopener">LinkedIn</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>© <span id="y"></span> Kandi Anvitha · Hyderabad, India</footer>
+
+    <script>
+        document.getElementById('y').textContent = new Date().getFullYear();
+
+        // Active nav link tracking without scroll interruptions
+        const navLinks = document.querySelectorAll('nav a');
+        const sectionMap = new Map([...navLinks].map(a => [a.getAttribute('href').slice(1), a]));
+        const sections = [...sectionMap.keys()].map(id => document.getElementById(id)).filter(Boolean);
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const activeLink = sectionMap.get(entry.target.id);
+                    if (activeLink) {
+                        navLinks.forEach(l => l.classList.remove('on'));
+                        activeLink.classList.add('on');
+                    }
+                }
+            });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+</body>
+
+</html>
